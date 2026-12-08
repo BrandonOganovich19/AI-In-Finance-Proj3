@@ -1,3 +1,4 @@
+Generated 2026-12-08T21:23:12+00:00 by python -m app.integration; drivers: human-verified (AI mode off). AI-on runs give the same drivers (see results/ai/).
 INTEGRATED RUN: ACN VALUATION -> RETIREMENT MANDATE
 Education only, not investment advice. The decision is the analyst's, not the system's.
 
@@ -22,3 +23,12 @@ ACN SLEEVE BY VALUATION CASE
   Without ACN (Project 2 answer on this grid): expected return 7.31%, bad-year loss 9.99%
   'entry price' = highest ACN price at which the mandate gives ACN a positive weight, re-valuing ACN
   at each price (the DCF's WACC uses market weights, so the value moves with the price).
+
+CROSS-COMPONENT CHECKS (app/checks.py; tests/test_cross_component.py)
+  Shared input (ACN price): OK
+  Equity premium: CONTRADICTION. DCF Ke 10.56% = 5.11% + 1.09 x 5.0%; mandate 8.76% = 5.26% + 3.5%; gap +1.80 points
+  reconciliation                                             value low/base/high    ACN weight l/b/h  answer changes?
+  As built (each component keeps its own premium)       197.17 / 214.73 / 227.49        0% / 0% / 0%  -
+  Mandate uses the DCF's Ke for ACN                     197.17 / 214.73 / 227.49        0% / 0% / 6%  YES
+  DCF uses the mandate's yield and premium              243.94 / 266.00 / 282.17        6% / 8% / 8%  YES
+  The system does not choose between the two premiums; that is the analyst's judgment.

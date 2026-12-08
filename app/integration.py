@@ -76,8 +76,34 @@ def report(result: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def cross_component_report(drivers: dict) -> str:
+    cc = checks.cross_component_checks(drivers)
+    pc, rc = cc["premium"], cc["reconciliations"]
+    labels = {"as_built": "As built (each component keeps its own premium)",
+              "mandate_uses_ke": "Mandate uses the DCF's Ke for ACN",
+              "dcf_uses_mandate": "DCF uses the mandate's yield and premium"}
+    out = ["", "CROSS-COMPONENT CHECKS (app/checks.py; tests/test_cross_component.py)",
+           f"  Shared input (ACN price): {'OK' if not cc['price'] else '; '.join(cc['price'])}",
+           f"  Equity premium: {pc['status']}. DCF Ke {pc['corporate_ke']:.2%} = {pc['corporate_rf']:.2%} + "
+           f"{pc['beta']:g} x {pc['corporate_erp']:.1%}; mandate {pc['mandate_equity_return']:.2%} = "
+           f"{pc['mandate_yield']:.2%} + {pc['mandate_premium']:.1%}; gap {pc['gap'] * 100:+.2f} points",
+           f"  {'reconciliation':<50}{'value low/base/high':>28}{'ACN weight l/b/h':>20}  answer changes?"]
+    for k, label in labels.items():
+        vals = " / ".join(f"{rc[k]['values'][c]:.2f}" for c in acn_fcff.CASES)
+        wts = " / ".join(f"{rc[k]['weights'][c]:.0%}" for c in acn_fcff.CASES)
+        changed = "-" if k == "as_built" else ("YES" if rc["call_changes"][k] else "no")
+        out.append(f"  {label:<50}{vals:>28}{wts:>20}  {changed}")
+    out.append("  The system does not choose between the two premiums; that is the analyst's judgment.")
+    return "\n".join(out) + "\n"
+
+
 def main():
-    text = report(run())
+    """Writes results/integration_output.txt: the visible output (AI off: human-verified drivers)."""
+    from datetime import datetime, timezone
+    drivers = acn_fcff.load_drivers()
+    head = (f"Generated {datetime.now(timezone.utc).isoformat(timespec='seconds')} by python -m app.integration; "
+            "drivers: human-verified (AI mode off). AI-on runs give the same drivers (see results/ai/).\n")
+    text = head + report(run(drivers)) + cross_component_report(drivers)
     acn_fcff.RESULTS.mkdir(exist_ok=True)
     (acn_fcff.RESULTS / "integration_output.txt").write_text(text, encoding="utf-8")
     print(text)
