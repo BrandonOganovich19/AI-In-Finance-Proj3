@@ -1,7 +1,7 @@
 # Submission manifest: FIN 43900 capstone, Integrated Financial Analysis System
 
-**AI use:** Built with Claude (Anthropic; Claude Code, model Claude Opus 5.5) as a coding assistant. In-system AI: Purdue GenAI Studio `gemma4:26b-a4b` (guidance extraction, guarded). [Brandon: confirm.]
-**Ownership and purpose:** The analysis and the decision are mine (Brandon Oganovich). Education, not investment advice.
+**AI use:** I used Claude Code to help build and test the system and draft documents, and ChatGPT/Codex to help review the repository and revise the written analysis. Inside the system, Purdue GenAI Studio’s `gemma4:26b-a4b` extracts Accenture’s FY2027 guidance from its earnings release. A guard checks the extracted information before it can affect the valuation.
+**Ownership and purpose:** The analysis and final decisions are mine, Brandon Oganovich. This project is for education, not investment advice. The retirement client is fictional.
 
 Repository: **https://github.com/BrandonOganovich19/AI-In-Finance-Proj3**
 Frozen commit: **[hash, after the final commit]**. Pin every link below to it before you submit by replacing `blob/main` with `blob/<hash>`. [Brandon]

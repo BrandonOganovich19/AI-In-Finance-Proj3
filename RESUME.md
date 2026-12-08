@@ -42,7 +42,8 @@ To the assistant: read this file, `docs/cold-check.md`, `docs/build-log.md` and 
 
 - Values $197.17 / $214.73 / $227.49; at $229.68, ACN weight 0% in every case; entry prices $188.67 / $204.36 / $215.76.
 - **Equity-premium contradiction:** DCF 10.56% vs mandate 8.76%. Either reconciliation puts ACN in (6%–8%).
-- AI: live and manual runs agree; the margin is null both times and filled from the verified 16.0%.
+- AI: the v1 live and manual runs agree, with the margin null both times. Prompt v2 (adopted Dec 8) extracts every field; cached mode replays the v2 run. 85 tests pass.
+- Still open for Brandon: Part 2's four lines (the run IS complete, commit `73d929d`); the challenge case after checking the 8-K yourself; the ChatGPT/Codex model, version and dates and the v2 disposition; memo line 14 and a source for the Dec 17 date; the launch-post scaffold note; videos.
 
 ## Gotchas
 

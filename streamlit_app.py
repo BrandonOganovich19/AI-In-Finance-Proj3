@@ -18,11 +18,12 @@ st.set_page_config(page_title="ACN valuation -> retirement mandate", layout="wid
 
 st.title("Should the retirement mandate hold Accenture (ACN)?")
 st.markdown(
-    "**AI use:** I built this system with Claude (Anthropic, Claude Code) as a coding assistant. Inside the app, "
-    f"Purdue GenAI Studio ({genai_client.MODEL}) extracts Accenture's FY2027 guidance from its earnings release; "
-    "a guard checks every number against the filing before it can change the valuation.  \n"
-    "**Ownership and purpose:** The analysis and the decision are mine (Brandon Oganovich). "
-    "This is education, not investment advice. The client is fictional."
+    "**AI use:** I used Claude Code to help build and test the system and draft documents, and ChatGPT/Codex to help "
+    "review the repository and revise the written analysis. Inside the system, Purdue GenAI Studio’s "
+    f"`{genai_client.MODEL}` extracts Accenture’s FY2027 guidance from its earnings release. A guard checks the "
+    "extracted information before it can affect the valuation.  \n"
+    "**Ownership and purpose:** The analysis and final decisions are mine, Brandon Oganovich. This project is for "
+    "education, not investment advice. The retirement client is fictional."
 )
 
 

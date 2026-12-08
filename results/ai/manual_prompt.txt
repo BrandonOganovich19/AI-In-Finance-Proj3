@@ -1,4 +1,4 @@
-MANUAL PROTOCOL (guidance-v1). Model: gemma4:26b-a4b in Purdue GenAI Studio.
+MANUAL PROTOCOL (guidance-v2). Model: gemma4:26b-a4b in Purdue GenAI Studio.
 Source: https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm (sha256 of extracted text f0f1b4539086e9b743354161e7ce571580e592b3423236b54b8656d0d13a6984)
 Paste everything between the lines into a new chat (system prompt first if the UI allows it,
 otherwise paste both parts as one message). Paste the model's whole reply into the app.
@@ -24,7 +24,8 @@ Rules:
 - "quote" is the shortest exact passage from the release that contains the label and the number(s).
 - If foreign-exchange impact is described as "flat", pct is 0.
 - capex means property and equipment additions, in USD millions.
-- If something is not in the release, use null for that whole field.
+- operating_margin is the FULL-YEAR GAAP operating margin range for the next fiscal year, with the quote that states it. Do not use a quarterly margin, a margin already reported for a past period, or an adjusted (non-GAAP) margin. A margin range that the release states together with its expansion over the prior year's GAAP margin is a GAAP range, even if an expansion over the adjusted margin is also shown; set basis to "GAAP".
+- If you cannot fill a field, do not write null. Instead write {"null_reason": "..."} for that field, explaining what you looked for and why it is missing.
 
 RELEASE:
 <<<

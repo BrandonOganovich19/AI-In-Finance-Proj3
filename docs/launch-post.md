@@ -1,8 +1,8 @@
-# [Brandon: title, e.g. "What happened when I wired my stock valuation into a retirement portfolio"]
+# From Valuation to Portfolio Decision: Does Accenture Belong in a Retirement Mandate?
 
-**AI use:** I built this with Claude (Anthropic; Claude Code, model Claude Opus 5.5) as a coding assistant. Inside the system, Purdue GenAI Studio's `gemma4:26b-a4b` reads Accenture's earnings release, and a guard checks every number it extracts. [Brandon: confirm or edit.]
+**AI use:** I used Claude Code to help build and test the system and draft documents, and ChatGPT/Codex to help review the repository and revise the written analysis. Inside the system, Purdue GenAI Studio’s `gemma4:26b-a4b` extracts Accenture’s FY2027 guidance from its earnings release. A guard checks the extracted information before it can affect the valuation.
 
-**Ownership and purpose:** The analysis and the decision are mine. This is education, not investment advice. [Brandon: confirm or edit.]
+**Ownership and purpose:** The analysis and final decisions are mine, Brandon Oganovich. This project is for education, not investment advice. The retirement client is fictional.
 
 > DRAFT SCAFFOLD, about 800 words. Not graded; publishing is optional. The factual paragraphs below are drafts drawn from the build log for you to rewrite in your own voice. Your conclusions go in the `[Brandon: …]` slots. Current draft body: about 500 words; your two slots add about 270.
 
@@ -24,17 +24,20 @@ The AI piece reads Accenture's earnings release and pulls out next year's guidan
 
 At $229.68, the portfolio holds **zero** Accenture in all three valuation cases. Accenture would start to earn a place at about $204 in the base case, but only at $189 in the pessimistic case, which is lower than the $197 trigger I had written in October.
 
-The AI got four of five guidance items right twice, word for word. Both times it left the operating margin blank, although it's printed in the release. The guard caught it, and the system fell back to my verified number. [Brandon: what you made of that.]
+The AI got four of five guidance items right twice, word for word. Both times it left the operating margin blank, although it's printed in the release. The guard caught it, and the system fell back to my verified number. A revised prompt that asks for the full-year GAAP margin explicitly then extracted it correctly, and it is now the default. The AI left out operating-margin guidance even though it was in the filing, which showed me that a plausible response can still be incomplete. The fallback kept the model running, but the omission reinforced why AI-generated inputs need to be checked against the original source.
 
 The finding I didn't expect came from a test that checks the two halves against each other. My valuation assumes investors require 10.56% a year from Accenture's stock. My portfolio app assumes stocks return 8.76%. Each half was internally reasonable; together they contradict each other. When I made them agree, either way, Accenture entered the portfolio. The "hold none" answer rested on an assumption I had never compared across my two projects.
 
 ## What I decided
 
-[Brandon: your recommendation, its conditions, the trigger that would reverse it, and your verdict on whether this system is fit for decision use. About 150 words.]
+My recommendation is to keep ACN at a 0% allocation based on the project’s October 16, 2026 price of $229.68. The current model assigns no position in any valuation case, but that result depends on assumptions that still need work. The difference between the DCF’s required return and the mandate’s expected return can change the allocation, and the model’s FY2027 capex assumption is below company guidance.
+
+I would ask the committee to maintain the 0% position while those issues are resolved. The current base-case entry price of $204.36 would prompt a review, with $188.67 providing a more conservative checkpoint. Neither would trigger an automatic purchase. I would also reassess operating performance at Q1 and Q2 FY2027 results.
+My verdict on the system is to revise it before approving it for decision use. It is useful for comparing scenarios, but its assumptions need to be consistent and defensible before they support an investment.
 
 ## What I learned about building with AI
 
-[Brandon: about 120 words. Candidates from your build log: the return formula you switched away from; the missing model file; the expired API key and the manual protocol; tests that caught real failures (time zones, line endings).]
+Building this system taught me that AI can speed up implementation without removing the need for judgment. It helped connect the valuation and portfolio models, write tests, and identify an inconsistency between their return assumptions. Those contributions made the project more useful, but they also gave me more things to verify.
 
 ## Try it
 

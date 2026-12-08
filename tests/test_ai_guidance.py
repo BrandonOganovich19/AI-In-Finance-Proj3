@@ -160,6 +160,27 @@ def test_mixed_run_is_labelled_mixed_in_resolve(tmp_path, monkeypatch):
     assert (tmp_path / "guidance_cached.json").exists()          # usable -> cached mode can reproduce it
 
 
+# ---- prompt versions (v2 adopted 2026-12-08) ----------------------------------------------------
+def test_v2_is_the_default_and_v1_is_kept_unchanged():
+    assert g.PROMPT_VERSION == "guidance-v2"
+    v1 = g.build_messages(TEXT, "guidance-v1")
+    assert g.sha256(json.dumps(v1, sort_keys=True)).startswith("4d38b7aef607")   # hash in the Dec 3 and Dec 8 v1 records
+    v2 = g.build_messages(TEXT)[1]["content"]
+    assert "FULL-YEAR GAAP operating margin" in v2 and "null_reason" in v2
+
+
+def test_saved_live_v2_reply_passes_every_field_when_re_guarded():
+    rec = json.loads((g.AI_DIR / "guidance_live_promptv2_b0c026caafb3_guardv2.json").read_text(encoding="utf-8"))
+    assert rec["prompt_version"] == "guidance-v2"
+    res = g.guard(rec["parsed"], TEXT)
+    assert res["ok"] and res["values"]["operating_margin"] == {"low_pct": 15.9, "high_pct": 16.1}
+
+
+def test_unknown_prompt_version_is_refused():
+    with pytest.raises(ValueError, match="Unknown prompt version"):
+        g.build_messages(TEXT, "guidance-v9")
+
+
 # ---- toggle and fallback ---------------------------------------------------------------------
 def test_mode_off_uses_human_drivers():
     out = g.resolve_drivers("off", DRIVERS)

@@ -8,7 +8,7 @@ Planning notes for recording; not a submission item. Each video has a different 
 All numbers come from `results/integration_output.txt`. `[Brandon: …]` marks your own conclusions or reflections. Face on camera; YouTube Unlisted or Public; captions on.
 
 **Every video opens with the two statements (about 15 seconds):**
-> "Which AI I used: I built this with Claude, Anthropic's Claude Code, model Claude Opus 5.5, as a coding assistant, and inside the system Purdue GenAI Studio's gemma4 model extracts Accenture's guidance from its earnings release, checked by a guard. The analysis and the decision are mine. This is education, not investment advice." [Brandon: say it in your own words.]
+> "I used Claude Code to help build and test the system and draft documents, and ChatGPT/Codex to help review the repository and revise the written analysis. Inside the system, Purdue GenAI Studio's gemma4 model extracts Accenture's FY2027 guidance from its earnings release, and a guard checks it before it can affect the valuation. The analysis and final decisions are mine. This project is for education, not investment advice, and the retirement client is fictional."
 
 ## Video 1: How I built it with AI (≤ 6:00)
 
@@ -18,7 +18,7 @@ All numbers come from `results/integration_output.txt`. `[Brandon: …]` marks y
 | 0:15 | The task and my rules for the AI | `README.md` top | Join Project 1 (ACN valuation) and Project 2 (retirement mandate); small steps; AI never writes my prediction or conclusions |
 | 0:45 | Audit surprise | Build log, Dec 3 | The Edition B FCFF model file was never saved; I chose to rebuild it as a disclosed repair; it matched every memo number to the cent |
 | 1:45 | A correction I made | Build log, return formula | The AI offered "value gap + dividend yield"; it would have kept ACN out at any price; I switched to option B. [Brandon: why] |
-| 2:45 | The AI component, and when it failed | `results/ai/` | Expired key (401) → manual protocol → new key → live run. The margin was missing in both runs; the guard caught it; I chose field-level fallback |
+| 2:45 | The AI component, and when it failed | `results/ai/` | Expired key (401) → manual protocol → new key → live run. The margin was missing in both v1 runs; the guard caught it; I chose field-level fallback; my prompt v2 then extracted it, and I adopted v2 |
 | 4:00 | Failures the tests caught | Build log | `tzdata` missing in a fresh venv; line endings would have broken the data hashes; the entry price first ignored the WACC feedback |
 | 4:45 | My challenge-the-AI case | `docs/validation-and-ai-use.md` §3 | [Brandon] |
 | 5:30 | What I'd do differently | Face | [Brandon] |

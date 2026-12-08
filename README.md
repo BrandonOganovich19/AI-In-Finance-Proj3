@@ -1,8 +1,8 @@
 # Integrated Financial Analysis System: Accenture valuation → retirement mandate
 
-**AI use:** I built this system with Claude (Anthropic; Claude Code desktop app, model Claude Opus 5.5) as a coding assistant, to rebuild my Edition B valuation model, write the integration, tests and checks, and draft documents. Inside the system, Purdue GenAI Studio's `gemma4:26b-a4b` extracts Accenture's FY2027 guidance from its SEC earnings release (`app/ai/guidance.py`, `extract_guidance()`); a guard checks every number against the filing before it can change the valuation. [Brandon: confirm or edit this statement.]
+**AI use:** I used Claude Code to help build and test the system and draft documents, and ChatGPT/Codex to help review the repository and revise the written analysis. Inside the system, Purdue GenAI Studio’s `gemma4:26b-a4b` extracts Accenture’s FY2027 guidance from its earnings release. A guard checks the extracted information before it can affect the valuation.
 
-**Ownership and purpose:** The analysis and the decision are mine (Brandon Oganovich). This is education, not investment advice. The retirement client is fictional. [Brandon: confirm or edit.]
+**Ownership and purpose:** The analysis and final decisions are mine, Brandon Oganovich. This project is for education, not investment advice. The retirement client is fictional.
 
 FIN 43900 capstone. Python 3.13 · Streamlit · tested on Windows 11.
 
@@ -12,10 +12,10 @@ FIN 43900 capstone. Python 3.13 · Streamlit · tested on Windows 11.
 |---|---|
 | Intended user | The investment committee for the Project 2 near-retiree mandate (fictional client, about 8 years to retirement, $500,000) |
 | Action | Should the mandate hold an Accenture (NYSE: ACN) sleeve of 0%–8%, and at what price would it start to? |
-| Horizon | Decision as of Oct 16, 2026; monitored through Q2 FY2027 results (about March 2027). [Brandon: confirm] |
+| Horizon | Decision as of October 16, 2026; monitored through Q2 FY2027 results, around March 2027 (a historical decision framework, prepared afterward) |
 | Constraints | Long-only; stocks ≤ 65%; any one fund ≤ 40%; T-bill reserve ≥ 5%; 1-in-20 bad-year loss ≤ 10%; turnover > 25% a year needs approval; **ACN ≤ 8%** (Lab 13 single-issuer limit) |
-| Committee ask | [Brandon: from your decision memo] |
-| The second decision | Approve, revise, defer or reject **this system** for decision use. [Brandon: from your decision memo] |
+| Committee ask | Approve a 0% ACN allocation for now, with reconsideration at the stated price and earnings checkpoints after the model revisions are complete. |
+| The second decision | Approve, revise, defer or reject **this system** for decision use: **Revise** before approving it for decision use. It connects valuation to portfolio constraints and makes the assumptions visible. However, changing how the equity-return assumptions are reconciled changes the investment decision, and the capex input does not match company guidance. Those issues are material. |
 
 **Result in one line (system output, not the decision):** at $229.68 the mandate gives ACN **0%** in the low, base and high valuation cases. The highest prices at which ACN starts to earn a weight are **$188.67 / $204.36 / $215.76**. A cross-component check shows that this answer depends on which equity premium is right (see below).
 

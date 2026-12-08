@@ -58,7 +58,7 @@ AI_DIR = ROOT / "results" / "ai"
 CACHE_FILE = AI_DIR / "guidance_cached.json"
 MANUAL_PROMPT_FILE = AI_DIR / "manual_prompt.txt"
 MODES = ("off", "cached", "live", "manual")
-PROMPT_VERSION = "guidance-v1"
+PROMPT_VERSION = "guidance-v2"     # adopted by Brandon 2026-12-08 after the v1/v2 comparison; v1 kept in PROMPTS
 
 # field -> (keys, plausible bounds in the field's unit)
 FIELDS = {
@@ -143,9 +143,26 @@ RELEASE:
 >>>"""
 
 
-def build_messages(text: str) -> list[dict]:
+#  Prompt v2 (specified by Brandon, 2026-12-08): ask explicitly for the full-year GAAP operating-margin
+#  range and its quote, distinguish it from quarterly or adjusted figures, and require a reason for any null.
+#  Same JSON shape and the same guard as v1. Adopted as the default on 2026-12-08: in the live comparison it
+#  extracted the margin (15.9%-16.1%, GAAP) that v1 returned as null twice.
+USER_TEMPLATE_V2 = USER_TEMPLATE.replace(
+    "- If something is not in the release, use null for that whole field.",
+    "- operating_margin is the FULL-YEAR GAAP operating margin range for the next fiscal year, with the quote that "
+    "states it. Do not use a quarterly margin, a margin already reported for a past period, or an adjusted (non-GAAP) "
+    "margin. A margin range that the release states together with its expansion over the prior year's GAAP margin is "
+    "a GAAP range, even if an expansion over the adjusted margin is also shown; set basis to \"GAAP\".\n"
+    "- If you cannot fill a field, do not write null. Instead write {{\"null_reason\": \"...\"}} for that field, "
+    "explaining what you looked for and why it is missing.")
+PROMPTS = {"guidance-v1": USER_TEMPLATE, "guidance-v2": USER_TEMPLATE_V2}
+
+
+def build_messages(text: str, prompt_version: str = PROMPT_VERSION) -> list[dict]:
+    if prompt_version not in PROMPTS:
+        raise ValueError(f"Unknown prompt version {prompt_version!r}; choose from {sorted(PROMPTS)}.")
     return [{"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": USER_TEMPLATE.format(text=text)}]
+            {"role": "user", "content": PROMPTS[prompt_version].format(text=text)}]
 
 
 def write_manual_prompt(text: str | None = None) -> Path:
@@ -342,18 +359,20 @@ def compare_with_human(derivation: dict, drivers: dict) -> list[dict]:
 
 
 # ------------------------------------------------------------------ the call
-def extract_guidance(text: str | None = None, check_model: bool = True, chat=None) -> dict:
+def extract_guidance(text: str | None = None, check_model: bool = True, chat=None,
+                     prompt_version: str = PROMPT_VERSION, update_cache: bool = True) -> dict:
     """THE AI CALL. Sends the release to gemma4:26b-a4b, parses and guards the reply, and saves
     the full record (prompt hash, source hash, raw reply, guard result) to results/ai/.
-    Raises genai_client.GenAIError on API failure; a guard failure is returned, not raised."""
+    Raises genai_client.GenAIError on API failure; a guard failure is returned, not raised.
+    update_cache=False keeps the reply out of 'cached' mode (used to compare prompt versions)."""
     text = text or source_text()
-    messages = build_messages(text)
+    messages = build_messages(text, prompt_version)
     if check_model:
         genai_client.check_model_access()
     reply = (chat or genai_client.chat)(messages)
     record = _record(reply["content"], text, messages, origin="live", model=reply.get("model"),
-                     attempts=reply.get("attempts"))
-    record["saved_to"] = _shown(save_record(record))
+                     attempts=reply.get("attempts"), prompt_version=prompt_version)
+    record["saved_to"] = _shown(save_record(record, update_cache=update_cache))
     return record
 
 
@@ -374,7 +393,8 @@ def from_manual_reply(content: str, text: str | None = None) -> dict:
     return record
 
 
-def _record(content: str, text: str, messages: list[dict], origin: str, model=None, attempts=None) -> dict:
+def _record(content: str, text: str, messages: list[dict], origin: str, model=None, attempts=None,
+            prompt_version: str = PROMPT_VERSION) -> dict:
     try:
         parsed = parse_reply(content)
         g = guard(parsed, text)
@@ -383,23 +403,26 @@ def _record(content: str, text: str, messages: list[dict], origin: str, model=No
         parsed, g = None, {"ok": False, "usable": False, "errors": [msg], "global_errors": [msg],
                            "field_errors": {}, "fields_ok": {}, "warnings": [], "values": {},
                            "version": GUARD_VERSION}
-    return {"origin": origin, "model": model, "attempts": attempts, "prompt_version": PROMPT_VERSION,
+    return {"origin": origin, "model": model, "attempts": attempts, "prompt_version": prompt_version,
             "interaction_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source": SOURCE_META, "source_text_sha256": sha256(text),
             "prompt_sha256": sha256(json.dumps(messages, sort_keys=True)),
             "reply": content, "parsed": parsed, "guard": g}
 
 
-def save_record(record: dict) -> Path:
-    """Every reply, passed or failed, is kept as evidence: results/ai/guidance_<origin>_<reply hash>.json.
-    The same reply under the same guard version is saved once (app reruns do not duplicate it).
-    A usable reply (at least one model field passed) also becomes the cache used by mode 'cached'."""
+def save_record(record: dict, update_cache: bool = True) -> Path:
+    """Every reply, passed or failed, is kept as evidence: results/ai/guidance_<origin>_<reply hash>.json
+    (prompt versions after v1 add their version to the name). The same reply under the same guard
+    version is saved once (app reruns do not duplicate it). A usable reply (at least one model field
+    passed) also becomes the cache used by mode 'cached', unless update_cache is False."""
     AI_DIR.mkdir(parents=True, exist_ok=True)
     gv = re.sub(r"\W+", "", record["guard"].get("version", "guard-v1").split(" ")[0])
-    path = AI_DIR / f"guidance_{record['origin']}_{sha256(record['reply'])[:12]}_{gv}.json"
+    pv = record.get("prompt_version", "guidance-v1")
+    tag = "" if pv == "guidance-v1" else "_" + re.sub(r"\W+", "", pv.replace("guidance-", "prompt"))
+    path = AI_DIR / f"guidance_{record['origin']}{tag}_{sha256(record['reply'])[:12]}_{gv}.json"
     if not path.exists():
         path.write_text(json.dumps(record, indent=2), encoding="utf-8")
-    if record["guard"].get("usable"):
+    if update_cache and record["guard"].get("usable"):
         CACHE_FILE.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
     return path
 
