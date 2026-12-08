@@ -1,0 +1,24 @@
+INTEGRATED RUN: ACN VALUATION -> RETIREMENT MANDATE
+Education only, not investment advice. The decision is the analyst's, not the system's.
+
+HANDOFF (corporate -> investment)
+  Value per share  low $197.17  base $214.73  high $227.49  (Five-year FCFF DCF (Edition B, reconstructed))
+  Valuation date 2026-08-31; ACN price $229.68 on 2026-10-16
+
+INVESTMENT SIDE INPUTS
+  Mandate: Near-retiree (about 8 years to retirement), growth first; ACN capped at 8% (Lab 13 issuer limit)
+  10-yr yield 5.26% (observed 2026-09-29, known on 2026-09-30)
+  Mandate equity return 8.76% = yield + 3.5% premium
+  ACN volatility 35.0%; correlation with VTI 0.46; risk window 2021-11-30 to 2026-09-30 (59 months)
+  Dividend yield (shown, already inside the equity return): 2.98%
+  MIXED-TIME FLAG: risk data end 2026-09-30, price 2026-10-16, valuation 2026-08-31
+
+ACN SLEEVE BY VALUATION CASE
+  case      value   gap/yr  ACN E[r]  ACN wt  port E[r]  entry price
+  low      197.17   -3.01%     5.75%      0%      7.31%      $188.67
+  base     214.73   -1.34%     7.42%      0%      7.31%      $204.36
+  high     227.49   -0.19%     8.57%      0%      7.31%      $215.76
+
+  Without ACN (Project 2 answer on this grid): expected return 7.31%, bad-year loss 9.99%
+  'entry price' = highest ACN price at which the mandate gives ACN a positive weight, re-valuing ACN
+  at each price (the DCF's WACC uses market weights, so the value moves with the price).

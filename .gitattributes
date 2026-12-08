@@ -1,0 +1,3 @@
+# Data files are evidence: keep their exact bytes (no line-ending conversion on any machine),
+# so the SHA-256 hashes in data/SOURCES.md and the tests match after a fresh clone.
+data/** -text

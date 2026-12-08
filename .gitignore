@@ -1,0 +1,19 @@
+# Secrets: never commit. The API key is read only from the GENAI_API_KEY environment variable.
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local tooling
+.claude/
+
+# Videos go to YouTube, not GitHub
+*.mp4
+*.mov

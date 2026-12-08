@@ -1,0 +1,7 @@
+# Python 3.13 (tested on 3.13.15, Windows 11). Top-level packages pinned exactly.
+streamlit==1.66.0
+pandas==3.0.6
+numpy==2.5.4
+pytest==9.2.0
+# Windows has no system time-zone database; scripts/download_acn_prices.py needs this.
+tzdata==2026.6

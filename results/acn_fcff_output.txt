@@ -1,0 +1,50 @@
+ACCENTURE PLC (NYSE: ACN) - EDITION B FCFF DCF (RECONSTRUCTED)
+USD millions except per share. Fiscal years end Aug 31. Education only, not investment advice.
+Opening balance sheet: FY2026 10-K at 2026-08-31 (accession 0001467373-26-000049)
+Valuation date 2026-08-31; price $229.68 on 2026-10-16
+
+OPENING (from data/acn_fy2026_10k.json)
+  Revenue FY2026              74,183.4
+  Receivables                 16,328.0   = 80.3 days of revenue
+  Deferred revenue (cur.)      6,276.8   = 38.4% of receivables
+  PP&E, net                    1,721.7
+  Gross margin FY2026           32.05%
+  Shares (basic, M)           595.8338
+
+BASE CASE PROJECTION
+                                FY2027E    FY2028E    FY2029E    FY2030E    FY2031E
+  Revenue                      75,852.6   78,128.1   80,472.0   82,886.2   85,372.7
+  Operating income (EBIT)      12,136.4   12,606.1   13,080.1   13,563.5   14,059.3
+  NOPAT                         9,041.6    9,391.5    9,744.7   10,104.8   10,474.2
+  Depreciation                    671.4      661.0      662.2      670.7      683.9
+  Capex                           644.7      664.1      684.0      704.5      725.7
+  Change in receivables           367.4      500.9      515.9      531.4      547.3
+  Change in deferred revenue      141.2      192.5      198.3      204.3      210.4
+  FCFF                          8,842.2    9,080.1    9,405.3    9,743.9   10,095.5
+  Balance gap (A-L-E)              -0.0        0.0       -0.0       -0.0        0.0
+  Operating margin               16.00%     16.14%     16.25%     16.36%     16.47%
+
+BRIDGE (base)  WACC 10.1000%  terminal growth 3.0%
+  PV of FY27-31 FCFF          35,440.0
+  PV of terminal value        90,525.8   (71.9% of EV)
+  Enterprise value           125,965.7
+  - Debt                     -10,111.8
+  + Cash and ST invest.       12,837.8
+  + Non-current invest.          940.5
+  - NCI (incl. redeemable)    -1,689.9
+  Equity value               127,942.4
+  Value per share               214.73
+
+CASES (value per share)
+  low   $197.17   AI substitution in Consulting: organic 0.5% (guide low) then 2%; optimization recurs at $600M a year
+  base  $214.73   Guided organic midpoint 2.25%, then 3%; no new optimization program
+  high  $227.49   AI demand: organic 4.0% (guide high) every year; gross margin 32.6% (FY24 high)
+
+WACC x TERMINAL GROWTH (base)
+  WACC \ g       2.0%      3.0%      4.0%
+     9.10%     221.86    249.48    287.92
+    10.10%     194.68    214.73    241.35
+    11.10%     173.48    188.56    207.90
+  Terminal growth = WACC: BLOCKED -> PASS
+
+REVERSE DCF: growth needed at $229.68 = 4.96% a year, FY2027-FY2031

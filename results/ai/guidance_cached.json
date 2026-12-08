@@ -1,0 +1,91 @@
+{
+  "origin": "live",
+  "model": "gemma4:26b-a4b",
+  "attempts": 1,
+  "prompt_version": "guidance-v1",
+  "interaction_utc": "2026-12-08T21:02:38+00:00",
+  "source": {
+    "document": "Accenture Q4 and full-year FY2026 earnings release (8-K Ex. 99.1)",
+    "filed": "2026-10-01",
+    "accession": "0001467373-26-000037",
+    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm"
+  },
+  "source_text_sha256": "f0f1b4539086e9b743354161e7ce571580e592b3423236b54b8656d0d13a6984",
+  "prompt_sha256": "4d38b7aef6079d901f5841f46ddb2804cb7296b0acf72a801a9f64b5cbeaaa93",
+  "reply": "```json\n{\n  \"fiscal_year\": \"FY2027\",\n  \"revenue_growth_local_currency\": {\n    \"low_pct\": 3,\n    \"high_pct\": 6,\n    \"quote\": \"Company expects full-year revenue growth of 3% to 6% in local currency\"\n  },\n  \"fx_impact\": {\n    \"pct\": 0,\n    \"quote\": \"Foreign-Exchange Impact on Results flat\"\n  },\n  \"operating_margin\": {\n    \"low_pct\": null,\n    \"high_pct\": null,\n    \"basis\": null,\n    \"quote\": null\n  },\n  \"effective_tax_rate\": {\n    \"low_pct\": 24.5,\n    \"high_pct\": 26.5,\n    \"quote\": \"Annual Effective Tax Rate 24.5% \u2013 26.5%\"\n  },\n  \"capex\": {\n    \"usd_millions\": 900,\n    \"quote\": \"Property & Equipment Additions $900M\"\n  }\n}\n```",
+  "parsed": {
+    "fiscal_year": "FY2027",
+    "revenue_growth_local_currency": {
+      "low_pct": 3,
+      "high_pct": 6,
+      "quote": "Company expects full-year revenue growth of 3% to 6% in local currency"
+    },
+    "fx_impact": {
+      "pct": 0,
+      "quote": "Foreign-Exchange Impact on Results flat"
+    },
+    "operating_margin": {
+      "low_pct": null,
+      "high_pct": null,
+      "basis": null,
+      "quote": null
+    },
+    "effective_tax_rate": {
+      "low_pct": 24.5,
+      "high_pct": 26.5,
+      "quote": "Annual Effective Tax Rate 24.5% \u2013 26.5%"
+    },
+    "capex": {
+      "usd_millions": 900,
+      "quote": "Property & Equipment Additions $900M"
+    }
+  },
+  "guard": {
+    "ok": false,
+    "usable": true,
+    "errors": [
+      "operating_margin.low_pct: not a number (None).",
+      "operating_margin.high_pct: not a number (None).",
+      "operating_margin: no quote.",
+      "operating_margin.basis is None; the model needs GAAP."
+    ],
+    "global_errors": [],
+    "field_errors": {
+      "revenue_growth_local_currency": [],
+      "fx_impact": [],
+      "operating_margin": [
+        "operating_margin.low_pct: not a number (None).",
+        "operating_margin.high_pct: not a number (None).",
+        "operating_margin: no quote.",
+        "operating_margin.basis is None; the model needs GAAP."
+      ],
+      "effective_tax_rate": [],
+      "capex": []
+    },
+    "fields_ok": {
+      "revenue_growth_local_currency": true,
+      "fx_impact": true,
+      "operating_margin": false,
+      "effective_tax_rate": true,
+      "capex": true
+    },
+    "warnings": [],
+    "values": {
+      "revenue_growth_local_currency": {
+        "low_pct": 3.0,
+        "high_pct": 6.0
+      },
+      "fx_impact": {
+        "pct": 0.0
+      },
+      "effective_tax_rate": {
+        "low_pct": 24.5,
+        "high_pct": 26.5
+      },
+      "capex": {
+        "usd_millions": 900.0
+      }
+    },
+    "version": "guard-v2 (field-level, 2026-12-03)"
+  }
+}

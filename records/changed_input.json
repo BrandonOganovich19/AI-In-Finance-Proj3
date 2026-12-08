@@ -1,0 +1,6 @@
+{
+  "_instructions": "Brandon fills this in with AI closed, together with Part 1 in docs/validation-and-ai-use.md section 5, then commits both BEFORE running scripts/run_changed_input.py. 'input' must be a name from: .\\.venv\\Scripts\\python.exe scripts\\run_changed_input.py --list. 'new_value' uses the units that --list shows (decimals for rates: 0.04 = 4%). Do not edit after the prediction commit.",
+  "input": null,
+  "new_value": null,
+  "ai_mode": "off"
+}

@@ -1,0 +1,51 @@
+{
+  "_about": "Accenture plc FY2026 Form 10-K figures used to open the Edition B FCFF model. Values typed from the SEC XBRL viewer pages saved in data/raw/sec_acn_10k_fy2026/. No value is cleaned, estimated or filled.",
+  "source": {
+    "document": "Accenture plc Form 10-K for fiscal year ended Aug 31, 2026",
+    "accession": "0001467373-26-000049",
+    "filed": "2026-10-16",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+    "pages": {
+      "R3.htm": "Consolidated Balance Sheets",
+      "R4.htm": "Consolidated Balance Sheets (Parenthetical): share counts",
+      "R5.htm": "Consolidated Income Statements",
+      "R8.htm": "Consolidated Cash Flows Statements"
+    },
+    "retrieved": "2026-12-03",
+    "licensing": "SEC EDGAR filings are public records.",
+    "units": "USD thousands, except share counts"
+  },
+  "balance_sheet_as_of": "2026-08-31",
+  "balance_sheet": {
+    "cash_and_cash_equivalents": 12831471,
+    "short_term_investments": 6298,
+    "receivables_and_contract_assets_current": 16328015,
+    "property_and_equipment_net": 1721652,
+    "investments_noncurrent": 940493,
+    "total_assets": 73597792,
+    "deferred_revenues_current": 6276844,
+    "current_portion_long_term_debt_and_bank_borrowings": 113069,
+    "long_term_debt": 9998689,
+    "total_current_liabilities": 22304374,
+    "total_noncurrent_liabilities": 18036302,
+    "redeemable_noncontrolling_interests": 532762,
+    "total_accenture_plc_shareholders_equity": 31567256,
+    "noncontrolling_interests": 1157098
+  },
+  "income_statement_fiscal_year": "FY2026 (Sep 1, 2025 - Aug 31, 2026)",
+  "income_statement": {
+    "revenues": 74183445,
+    "cost_of_services": 50407847,
+    "business_optimization_costs": 307541,
+    "operating_income": 11405960
+  },
+  "cash_flow": {
+    "purchases_of_property_and_equipment": 742748
+  },
+  "shares_as_of": "2026-08-31",
+  "shares": {
+    "class_a_issued": 668460886,
+    "class_a_treasury": 72927807,
+    "class_x_issued": 300673
+  }
+}

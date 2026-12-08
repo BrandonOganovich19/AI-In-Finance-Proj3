@@ -1,0 +1,92 @@
+{
+  "downloaded_utc": "2026-12-03T21:51:50+00:00",
+  "source": "https://query1.finance.yahoo.com/v8/finance/chart/ACN?period1=1633046400&period2=1793491200&interval=1d&events=div%2Csplits",
+  "field": "adjclose",
+  "currency": "USD",
+  "sampling": "last available daily adjusted close of each completed month",
+  "rows": 60,
+  "first_date": "2021-10-29",
+  "last_date": "2026-09-30",
+  "close_2026_10_16_unadjusted": 229.67999267578125,
+  "dividends_ex_date_amount": [
+    [
+      "2021-10-13",
+      0.97
+    ],
+    [
+      "2022-01-12",
+      0.97
+    ],
+    [
+      "2022-04-13",
+      0.97
+    ],
+    [
+      "2022-07-13",
+      0.97
+    ],
+    [
+      "2022-10-12",
+      1.12
+    ],
+    [
+      "2023-01-11",
+      1.12
+    ],
+    [
+      "2023-04-12",
+      1.12
+    ],
+    [
+      "2023-07-12",
+      1.12
+    ],
+    [
+      "2023-10-11",
+      1.29
+    ],
+    [
+      "2024-01-17",
+      1.29
+    ],
+    [
+      "2024-04-10",
+      1.29
+    ],
+    [
+      "2024-07-11",
+      1.29
+    ],
+    [
+      "2024-10-10",
+      1.48
+    ],
+    [
+      "2025-01-16",
+      1.48
+    ],
+    [
+      "2025-04-10",
+      1.48
+    ],
+    [
+      "2025-07-10",
+      1.48
+    ],
+    [
+      "2026-04-09",
+      1.63
+    ],
+    [
+      "2026-07-09",
+      1.63
+    ],
+    [
+      "2026-10-13",
+      1.71
+    ]
+  ],
+  "raw_sha256": "d3dab8a305289b47c262f86f04b92fbda5cf780add44b424094ad339d3be93ff",
+  "csv_sha256": "91ca019d20d5b625efc028b43f64d0f0794bb804b3102dc6f9d5d999ad4841da",
+  "note": "Adjusted closes are rescaled by Yahoo after every later dividend. A rescale multiplies every earlier price by the same factor, so monthly returns in the window do not change; the price levels in this file are not comparable to Project 2's, which were downloaded 2026-10-20/22."
+}
