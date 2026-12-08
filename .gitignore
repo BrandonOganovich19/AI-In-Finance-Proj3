@@ -14,6 +14,7 @@ __pycache__/
 # Local tooling
 .claude/
 
-# Videos go to YouTube, not GitHub
+# Videos go to YouTube, not GitHub; the slide decks stay on this computer only
 *.mp4
 *.mov
+*.pptx
