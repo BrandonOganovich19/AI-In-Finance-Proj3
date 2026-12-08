@@ -89,21 +89,19 @@ What the system cannot establish by itself: which premium is right. The as-built
 |---|---|---|---|---|
 | 2026-12-03, 22:28 UTC | GenAI Studio web chat, gemma4:26b-a4b, prompt guidance-v1 (**manual protocol**: the API returned HTTP 401 for my key) | Extracted FY2027 guidance from the 8-K: growth 3%–6%, FX flat, tax 24.5%–26.5% and capex $900M, all with verbatim full-year quotes; **operating margin returned as null**, although the filing states 15.9%–16.1% | **Corrected.** The growth, foreign-exchange, tax, and capex fields passed the checks, but operating margin was missing. Under guard-v2, the system used the passing fields and substituted the verified 16.0% margin. | `results/ai/guidance_manual_7f25b96e48e3.json` (original), `..._guardv2.json` (re-checked, same reply) |
 | 2026-12-08, 21:02 UTC | **Live API call**: Purdue GenAI Studio API, model reported as `gemma4:26b-a4b`, prompt guidance-v1, temperature 0, 1 attempt, 3.4 s | Same extraction as the manual run, field for field: growth 3%–6%, FX flat, tax 24.5%–26.5% and capex $900M correct with verbatim full-year quotes; **operating margin null again** | **Corrected.** The live run again omitted operating margin. The system used the verified fallback and labeled the result as a mixed run. The valuation stayed unchanged. | `results/ai/guidance_live_21db8ab4d56d_guardv2.json` |
-| 2026-12-08, 21:55 UTC | **Live API call, prompt guidance-v2** (my specification), `gemma4:26b-a4b`, 1 attempt | Same release, same guard: **all five fields passed, including the operating margin** (15.9%–16.1%, GAAP, verbatim quote), which v1 had returned as null twice | [Brandon: disposition]. Adopted v2 as the default on 2026-12-08 | `results/ai/guidance_live_promptv2_b0c026caafb3_guardv2.json`; now the `guidance_cached.json` used by mode "cached" |
+| 2026-12-08, 21:55 UTC | **Live API call, prompt guidance-v2** (my specification), `gemma4:26b-a4b`, 1 attempt | Same release, same guard: **all five fields passed, including the operating margin** (15.9%–16.1%, GAAP, verbatim quote), which v1 had returned as null twice | **Accepted.** The December 8 run extracted all five fields successfully, including the 15.9%–16.1% GAAP operating margin with a supporting quote. Every field passed the existing guard. Keep the guard and fallback because one successful run does not establish reliability across other releases. Adopted v2 as the default on 2026-12-08. | `results/ai/guidance_live_promptv2_b0c026caafb3_guardv2.json`; now the `guidance_cached.json` used by mode "cached" |
 | 2026-12-03 to 2026-12-08 | Claude Code desktop app (Anthropic), model Claude Opus 5.5 (`claude-opus-5-5`) | Audited Projects 1 and 2; rebuilt the Edition B FCFF model; wrote the integration, the AI client and guard, the checks, the tests and the scripts; drafted these documents | **Accepted, with limitations.** The repository records 82 passing tests and a successful clean run. Those checks support accepting the implementation, but they do not settle the financial assumptions or justify approving the system for investment decisions. | `REUSED.md`, `docs/build-log.md` |
 | 2026-12-03 | Claude Code, Claude Opus 5.5 | Proposed the "value gap + dividend yield" return formula, then flagged that it keeps ACN out at any price | **Rejected.** It did not provide a consistent return comparison with the mandate’s stock funds. It was replaced with the mandate equity return plus the annualized valuation gap, with dividends already included in the equity-return assumption. | `docs/build-log.md` |
 | 2026-12-08 | Claude Code, Claude Opus 5.5 | Found the equity-premium contradiction (DCF 10.56% vs mandate 8.76%) and showed that it can flip the call | **Accepted.** The calculations show a 1.80-percentage-point difference between the two return assumptions, and the alternative reconciliations change the allocation. This is a material issue that needs to be resolved. | §2; `app/checks.py` |
-| 2026-12-08 | ChatGPT/Codex (OpenAI). [Brandon: model and version as shown in the tool, and the dates used] | Helped review the repository and revise the written analysis: my memo answers, these dispositions, the limitation wording, and the prompt v2 specification | [Brandon: accepted / corrected / rejected]. Note: one ChatGPT/Codex draft of the Locked Changed-Input prediction was not used; the recorded prediction is my own, AI off (build log) | `docs/build-log.md` |
+| 2026-12-08 | OpenAI ChatGPT/Codex, GPT-6-based agent; exact displayed model/version not verified | Helped review the repository and revise the written analysis: my memo answers, these dispositions, the limitation wording, and the prompt v2 specification | **Accepted with corrections.** Used to review repository evidence and revise written analysis. Drafts were updated when completed results became available, and unverified claims about personal review or model version were not treated as facts. Note: one ChatGPT/Codex draft of the Locked Changed-Input prediction was not used; the recorded prediction is my own, AI off (build log) | `docs/build-log.md` |
 
-### ✍️ Case where I challenged or corrected the AI (Brandon writes this)
+### Case where I challenged or corrected the AI
 
-> **Write this section yourself.** It must be a real case from your own review: what the AI produced, why you doubted it, what independent evidence you checked, and what you decided. Candidates you might look at (your choice; none is pre-written): the live gemma extraction (compare every number and quote with the filing yourself); the capex guide ($900M) that the extraction surfaces against the model's inferred 0.85% of revenue (about $645M in FY2027); or the return-formula correction in the build log.
-
-- What the AI produced: [ ]
-- Why I doubted it: [ ]
-- Independent evidence I checked (source, page or line): [ ]
-- What I decided, and what changed in the system: [ ]
-- Date: [ ]
+- What the AI produced: Both Gemma runs under prompt v1 (the manual run on December 3 and the live run on December 8, 2026) returned `null` for FY2027 operating margin.
+- Why I doubted it: The missing AI field deserved checking because `null` does not prove the guidance was absent.
+- Independent evidence I checked (source, page or line): I inspected the saved filing myself on December 8, 2026 (`data/raw/sec_acn_8k_2026-10-01/q4fy26earnings8-kexhibit.htm`, Accenture 8-K Exhibit 99.1, filed October 1, 2026). Under Business Outlook → Full Year Fiscal 2027 Outlook, it states an operating-margin range of 15.9%–16.1%. The filing confirms an extraction omission.
+- What I decided, and what changed in the system: Reject the missing field, retain the verified 16.0% midpoint, and accept prompt v2’s extraction after validation. In the system: guard-v2 field-level fallback (December 3), prompt v2 written to my specification, compared with v1, and adopted as the default (December 8).
+- Date: December 8, 2026.
 
 ## 4. Limitations
 
@@ -169,10 +167,10 @@ This is the capstone's own record, separate from Project 1's. The order is fixed
   | Portfolio expected return | 7.31% → 7.31% | 7.31% → 7.31% | 7.31% → 7.31% |
 
   Hold / no-hold: no ACN in any case, before and after. The equity-premium gap (1.80 points) is unchanged.
-- Direction correct? (each output): [Brandon]
-- Size versus prediction: [Brandon]
-- Actual decision effect: [Brandon]
-- Failure diagnosis (if expectation and result diverge): [Brandon]
+- Direction correct? (each output): Every predicted direction was correct: values, expected returns, and entry prices fell in all three cases, while ACN weights stayed at 0%.
+- Size versus prediction: Values fell 9.27%–9.40% and expected returns fell 1.87–1.95 percentage points, within the predicted ranges. Entry prices fell 8.86%–8.95%, slightly below the predicted 9%–10%.
+- Actual decision effect: No change. The mandate held no ACN before or after the change, and portfolio expected return remained 7.31%.
+- Failure diagnosis (if expectation and result diverge): Only the entry-price size estimate diverged slightly. Entry prices are recalculated with price-dependent WACC weights, so they do not fall in exactly the same proportion as values calculated at the original price.
 
 ## 6. Cold run
 

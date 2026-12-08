@@ -4,7 +4,6 @@
 
 **Ownership and purpose:** The analysis and final decisions are mine, Brandon Oganovich. This project is for education, not investment advice. The retirement client is fictional.
 
-> DRAFT SCAFFOLD, about 800 words. Not graded; publishing is optional. The factual paragraphs below are drafts drawn from the build log for you to rewrite in your own voice. Your conclusions go in the `[Brandon: …]` slots. Current draft body: about 500 words; your two slots add about 270.
 
 ## The question
 

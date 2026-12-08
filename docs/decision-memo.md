@@ -74,7 +74,7 @@ To: Investment committee, near-retiree mandate | From: Brandon Oganovich | Date:
 
 My triggers are listed in §1(a). What the system recomputes:
 - the ACN price against the entry prices ($188.67 / $204.36 / $215.76);
-- new guidance, by re-running the AI extraction on the next 8-K. Q1 FY2027 results: Thursday, December 17, 2026. Accenture’s earnings call is scheduled for 8:00 a.m. Eastern, with the earnings release issued beforehand. [Brandon: source for this date];
+- new guidance, by re-running the AI extraction on the next 8-K. Q1 FY2027 results: Thursday, December 17, 2026. Accenture’s earnings call is scheduled for 8:00 a.m. Eastern, with the earnings release issued beforehand. Source: Accenture, “Accenture to Announce First-Quarter Fiscal 2027 Results,” December 1, 2026, https://newsroom.accenture.com/news/2026/accenture-to-announce-first-quarter-fiscal-2027-results;
 - the equity premium or 10-yr yield (the cross-component check);
 - the mandate limits.
 
@@ -85,5 +85,5 @@ Edition B's dated triggers for reference: organic growth ≥ 4% for two quarters
 - **82 tests pass.** The rebuilt DCF reproduces every Edition B number; the sleeve reproduces Project 2's portfolio when ACN is excluded.
 - **Cross-component test:** the premium contradiction above; shared-price look-ahead refused.
 - **Cold run** from a fresh clone: 7/7 steps passed.
-- **Locked Changed-Input Record:** [Brandon: one line from §5 of `docs/validation-and-ai-use.md`].
+- **Locked Changed-Input Record:** Reducing terminal growth from 3% to 2% lowered ACN values by 9.27%–9.40%, expected returns by 1.87–1.95 percentage points, and entry prices by 8.86%–8.95%, while the allocation remained 0% in every case.
 - **Main limits:** terminal value is 71.9% of EV; mixed-time inputs; a 59-month risk window; the model is a reconstruction. Full list: `docs/validation-and-ai-use.md` §4.
