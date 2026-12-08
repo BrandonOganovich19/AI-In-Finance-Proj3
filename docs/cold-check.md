@@ -25,7 +25,7 @@ The student checklist's "Cold check before submission", plus the capstone base r
 | ✅ | 1 | Runs from the README for a stranger | Cold run 7/7 |
 | ✅ | 2 | Integration with one material input; reuse disclosed | Value range → mandate; `REUSED.md` |
 | ✅ / ☐ | 3 | Load-bearing AI with a guard and one documented challenge case | Built; live and manual runs recorded. ☐ **Challenge case: Brandon** |
-| ☐ | 4 | Locked Changed-Input Record | Machinery ready. ☐ **Prediction commit, then run: Brandon, then Claude** |
+| ✅ / ☐ | 4 | Locked Changed-Input Record | Prediction commit `56e4a0f` (16:45:20 EST) → locked run 21:45:56 UTC; facts in Part 2. ☐ **Part 2 judgment lines: Brandon** |
 | ✅ | 5 | Cross-component test | `tests/test_cross_component.py` |
 | ☐ | 6 | Two-part recommendation, limits, reversal triggers | ☐ **Memo conclusions: Brandon** |
 | ☐ | 7 | Two statements open the README, memo, each video and the launch post | Drafted in every doc (confirm); ☐ **say them at the start of each video** |

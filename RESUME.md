@@ -24,13 +24,13 @@ To the assistant: read this file, `docs/cold-check.md`, `docs/build-log.md` and 
 | Tests, incl. cross-component | Done: 82 pass |
 | Cold run | Done on `07d02a0`: 7/7 (`results/cold_run_log.txt`). **Repeat on the frozen commit** |
 | Docs | Written or scaffolded: README, MANIFEST, decision memo, validation and AI use, launch post, cold check, video outlines, transcript files |
-| Locked Changed-Input Record | Machinery ready. **Waiting on Brandon's AI-off prediction commit** |
+| Locked Changed-Input Record | Done: prediction `56e4a0f`, run 21:45:56 UTC (`results/changed_input/`). **Brandon: the four Part 2 judgment lines, then commit C** |
 | Videos | Brandon |
 
 ## Brandon's remaining items (see `docs/cold-check.md`)
 
-- [ ] Commit and push the Dec 8 docs (commit A), then the prediction (commit B) **on its own**.
-- [ ] Locked Changed-Input Record: Part 1 (AI off) → commit B → the assistant runs it → Part 2.
+- [x] Commit A `c2e8fe9`; commit B (prediction) `56e4a0f`; locked run done.
+- [ ] Part 2: the four judgment lines; then commit C (Part 2, run output, build log, MANIFEST, cold check, RESUME).
 - [ ] Decision memo: the action, conditions, triggers, committee ask, verdict on the system; the equity-premium judgment; the capex decision.
 - [ ] Validation doc: dispositions; challenge-the-AI case; confirm the two statements.
 - [ ] Launch post: the two `[Brandon]` slots.

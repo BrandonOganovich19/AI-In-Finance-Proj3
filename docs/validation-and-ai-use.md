@@ -151,14 +151,26 @@ This is the capstone's own record, separate from Project 1's. The order is fixed
 
 ### Part 2: result (after the run; second commit)
 
-- Prediction commit (hash, time, GitHub link): [from the run output]
-- Run command, time and AI mode: [from the run output]
-- Old → new value, with units: [from the run output]
-- Actual change in each output (old → new): [from `results/changed_input/run_<time>.txt`]
-- Direction correct? (each output): [ ]
-- Size versus prediction: [ ]
-- Actual decision effect: [ ]
-- Failure diagnosis (if expectation and result diverge): [ ]
+*The facts below were filled from the run output. The four judgment lines at the end are Brandon's.*
+
+- Prediction commit (hash, time, GitHub link): `56e4a0f7d5dd137ecf57e5057d70756fd31a9e33`, committed 2026-12-08 16:45:20 EST (21:45:20 UTC), pushed before the run: https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/commit/56e4a0f7d5dd137ecf57e5057d70756fd31a9e33
+- Run command, time and AI mode: `.\.venv\Scripts\python.exe scripts\run_changed_input.py`, 2026-12-08 21:45:56 UTC (36 seconds after the prediction commit), Python 3.13.15, AI mode **off** (human-verified drivers). Output: `results/changed_input/run_20261208T214556Z.txt` and `.json`
+- Old → new value, with units: `terminal_growth` 0.03 → 0.02 (3.0% → 2.0% a year; WACC unchanged at 10.10%)
+- Actual change in each output (old → new):
+
+  | Output | Low | Base | High |
+  |---|---|---|---|
+  | ACN value per share | $197.17 → $178.89 (−9.27%) | $214.73 → $194.68 (−9.34%) | $227.49 → $206.10 (−9.40%) |
+  | ACN expected return in the mandate | 5.75% → 3.88% (−1.87 pts) | 7.42% → 5.51% (−1.92 pts) | 8.57% → 6.62% (−1.95 pts) |
+  | ACN weight chosen | 0% → 0% | 0% → 0% | 0% → 0% |
+  | Entry price | $188.67 → $171.95 (−8.86%) | $204.36 → $186.17 (−8.90%) | $215.76 → $196.45 (−8.95%) |
+  | Portfolio expected return | 7.31% → 7.31% | 7.31% → 7.31% | 7.31% → 7.31% |
+
+  Hold / no-hold: no ACN in any case, before and after. The equity-premium gap (1.80 points) is unchanged.
+- Direction correct? (each output): [Brandon]
+- Size versus prediction: [Brandon]
+- Actual decision effect: [Brandon]
+- Failure diagnosis (if expectation and result diverge): [Brandon]
 
 ## 6. Cold run
 

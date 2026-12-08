@@ -19,7 +19,7 @@ Frozen commit: **[hash, after the final commit]**. Pin every link below to it be
 | Cross-component test | [`tests/test_cross_component.py`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/tests/test_cross_component.py); [`app/checks.py`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/app/checks.py) |
 | Decision memo | [`docs/decision-memo.md`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/decision-memo.md) |
 | Validation and AI use, with the Locked Changed-Input Record (§5) | [`docs/validation-and-ai-use.md`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/validation-and-ai-use.md) |
-| Locked record: prediction commit | [Brandon: commit link and time] |
+| Locked record: prediction commit | [`56e4a0f`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/commit/56e4a0f7d5dd137ecf57e5057d70756fd31a9e33), 2026-12-08 16:45:20 EST, before the run at 21:45:56 UTC |
 | Locked record: run output | [`results/changed_input/`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/tree/main/results/changed_input) |
 | Launch post draft | [`docs/launch-post.md`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/launch-post.md) |
 | Visible executed output | [`results/integration_output.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/results/integration_output.txt); [`results/acn_fcff_output.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/results/acn_fcff_output.txt) |
