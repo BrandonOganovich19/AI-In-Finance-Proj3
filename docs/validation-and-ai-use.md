@@ -133,21 +133,21 @@ This is the capstone's own record, separate from Project 1's. The order is fixed
 
 ### Part 1: prediction (human-authored, AI off, committed before the run)
 
-- Written by: [WRITE HERE]
-- Date and time written (local and UTC): [WRITE HERE]
-- Every AI tool closed while writing (yes/no): [WRITE HERE]
-- Input changed (name as in `--list`): [WRITE HERE]
-- Old value, with units: [WRITE HERE]
-- New value, with units: [WRITE HERE]
-- Why this input (what question it answers for the committee): [WRITE HERE]
+- Written by: Brandon Oganovich.
+- Date and time written (local and UTC): 4:43 PM Eastern Standard Time
+- Every AI tool closed while writing (yes/no): Yes
+- Input changed (name as in `--list`): terminal_growth
+- Old value, with units: 0.03, or 3% annual growth.
+- New value, with units: 0.02, or 2% annual growth.
+- Why this input (what question it answers for the committee): This tests how much the ACN recommendation depends on its long-term growth assumption. Since terminal value makes up about 72% of the base-case enterprise value, the committee should understand what happens if growth is lower than expected.
 - Expected direction of each output (up / down / no change):
-  - ACN value per share, low / base / high: [WRITE HERE]
-  - ACN expected return in the mandate: [WRITE HERE]
-  - ACN weight chosen, low / base / high: [WRITE HERE]
-  - Entry price, low / base / high: [WRITE HERE]
-- Expected rough size: [WRITE HERE]
-- Mechanism, in my own words: [WRITE HERE]
-- Expected decision effect (does the hold / no-hold answer change?): [WRITE HERE]
+  - ACN value per share, low / base / high: Down in all three cases.
+  - ACN expected return in the mandate: Down in all three cases.
+  - ACN weight chosen, low / base / high: No change. I expect it to stay at 0% in all three cases.
+  - Entry price, low / base / high: Down in all three cases.
+- Expected rough size: I expect values per share and entry prices to fall by roughly 9%–10%. Annual expected returns should fall by about 1.8–2.0 percentage points. The existing sensitivity table shows the base-case value falling from $214.73 to $194.68 with this growth change, which is about a 9.3% decline.
+- Mechanism, in my own words: Assuming slower long-term growth means ACN generates less cash in the years beyond the forecast. That lowers what the business is worth today. If the stock price stays the same while its estimated value falls, its expected return also falls. The mandate would then need a lower purchase price before ACN becomes attractive enough to hold.
+- Expected decision effect (does the hold / no-hold answer change?): I don’t expect the hold/no-hold answer to change. The model already gives ACN a 0% weight in every case at $229.68. Lowering terminal growth would make ACN less attractive and lower the price at which the mandate would begin buying it.
 
 ### Part 2: result (after the run; second commit)
 
