@@ -40,4 +40,4 @@ Building this system taught me that AI can speed up implementation without remov
 
 ## Try it
 
-The code, data, tests and every AI record are at github.com/BrandonOganovich19/AI-In-Finance-Proj3. [Brandon: link to the committee video.]
+The code, data, tests and every AI record are at github.com/BrandonOganovich19/AI-In-Finance-Proj3.

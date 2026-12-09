@@ -1,49 +1,39 @@
-# Resume here: capstone status as of 2026-12-08 (evening)
+# Resume here: capstone status as of 2026-12-08 (end of day)
 
-Working notes for Brandon and the build assistant. Not a submission document. Due **2026-12-10**.
+Working notes for Brandon and the build assistant. Not a submission document. **Due 2026-12-10.**
 
-Repository: https://github.com/BrandonOganovich19/AI-In-Finance-Proj3 (public as of Dec 8; first commit `07d02a0`).
+Repository: https://github.com/BrandonOganovich19/AI-In-Finance-Proj3 (public). Latest pushed commit: `642b5f8` (Video Scripts).
 Working folder: `C:\Users\brand\Documents\Courses\AIFinance2026\BrandonOganovich\Project 3\fin43900-capstone`.
-An older duplicate at `BrandonOganovich\fin43900-capstone` can be deleted (not yet done).
 
 ## Start again
 
 ```powershell
 cd "C:\Users\brand\Documents\Courses\AIFinance2026\BrandonOganovich\Project 3\fin43900-capstone"
-.\.venv\Scripts\python.exe -m pytest -q                      # expect 82 passed
-.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py # http://localhost:8501
+.\.venv\Scripts\python.exe -m pytest -q                      # expect 85 passed
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py # http://localhost:8501 (needed live for Video 3)
 ```
 
-To the assistant: read this file, `docs/cold-check.md`, `docs/build-log.md` and `MANIFEST.md` first.
+To the assistant: read this file and `docs/build-log.md` first.
 
-## Status
+## Done
 
-| Step | Status |
-|---|---|
-| Audit; choices; integration; AI component | Done |
-| Tests, incl. cross-component | Done: 82 pass |
-| Cold run | Done on `07d02a0`: 7/7 (`results/cold_run_log.txt`). **Repeat on the frozen commit** |
-| Docs | Written or scaffolded: README, MANIFEST, decision memo, validation and AI use, launch post, cold check, video outlines, transcript files |
-| Locked Changed-Input Record | Done: prediction `56e4a0f`, run 21:45:56 UTC (`results/changed_input/`). **Brandon: the four Part 2 judgment lines, then commit C** |
-| Videos | Brandon |
+- System, integration, AI component (prompt v2 adopted), cross-component test, 85 tests, cold run 7/7 (on `07d02a0`).
+- Locked Changed-Input Record: prediction `56e4a0f` → run 21:45:56 UTC → results `73d929d`; Part 1 and Part 2 complete.
+- Memo, validation doc, README and launch post: complete (video links are not in the repo; they go on Brightspace).
+- Video decks `docs/videos/video-1/2/3-slides.pptx`: **on this computer only** (`.gitignore`: `*.pptx`). Scripts `docs/videos/video-N-script.md` are on GitHub.
 
-## Brandon's remaining items (see `docs/cold-check.md`)
+## Left for Dec 9 (Brandon)
 
-- [x] Commit A `c2e8fe9`; commit B (prediction) `56e4a0f`; locked run done.
-- [ ] Part 2: the four judgment lines; then commit C (Part 2, run output, build log, MANIFEST, cold check, RESUME).
-- [ ] Decision memo: the action, conditions, triggers, committee ask, verdict on the system; the equity-premium judgment; the capex decision.
-- [ ] Validation doc: dispositions; challenge-the-AI case; confirm the two statements.
-- [ ] Launch post: the two `[Brandon]` slots.
-- [ ] Videos 1–3 (`docs/video-outlines.md`), transcripts, MANIFEST links, durations and timestamps.
-- [ ] Repo access (public now; make it private and add the team if you prefer). Check the videos open logged out.
-- [ ] Final: the assistant repeats the cold run and secrets scan on the frozen commit; consistency check; Brightspace upload.
+1. Record Videos 1–3 (Video 3 opens on the live app), upload to YouTube (Unlisted or Public, captions on).
+2. Done Dec 9: titles (Project 3 Video 1/2/3), durations (4:10 / 5:09 / 7:07); transcripts written from the scripts; no timestamps (Brandon's choice). Still needed: the date the repo and videos were checked while logged out. **The YouTube links go only in the Brightspace submission, not GitHub** (Brandon's choice, Dec 9).
 
-## Key results
+## Then (assistant, then Brandon)
 
-- Values $197.17 / $214.73 / $227.49; at $229.68, ACN weight 0% in every case; entry prices $188.67 / $204.36 / $215.76.
-- **Equity-premium contradiction:** DCF 10.56% vs mandate 8.76%. Either reconciliation puts ACN in (6%–8%).
-- AI: the v1 live and manual runs agree, with the margin null both times. Prompt v2 (adopted Dec 8) extracts every field; cached mode replays the v2 run. 85 tests pass.
-- Still open for Brandon: Part 2's four lines (the run IS complete, commit `73d929d`); the challenge case after checking the 8-K yourself; the ChatGPT/Codex model, version and dates and the v2 disposition; memo line 14 and a source for the Dec 17 date; the launch-post scaffold note; videos.
+3. The assistant fills `MANIFEST.md` (titles, durations, timestamps) and `docs/transcript-video-1/2/3.txt`.
+4. Brandon commits and pushes. The assistant runs `scripts/cold_run.py` and `scripts/scan_secrets.py` on that frozen commit, fills validation §6's final-run row, and pins the MANIFEST links to the hash. Brandon makes the last commit and push.
+5. Brightspace: attach `README.md`, `MANIFEST.md`, `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`; submit.
+
+Optional: delete the old duplicate folder `BrandonOganovich\fin43900-capstone` (identical copy; close the "set GenAI key" terminal tab first).
 
 ## Gotchas
 

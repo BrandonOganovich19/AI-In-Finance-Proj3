@@ -4,7 +4,7 @@
 **Ownership and purpose:** The analysis and final decisions are mine, Brandon Oganovich. This project is for education, not investment advice. The retirement client is fictional.
 
 Repository: **https://github.com/BrandonOganovich19/AI-In-Finance-Proj3**
-Frozen commit: **[hash, after the final commit]**. Pin every link below to it before you submit by replacing `blob/main` with `blob/<hash>`. [Brandon]
+Frozen commit: **[hash, after the final commit]**. After the final cold run on that commit, every link below is pinned to it (`blob/main` → `blob/<hash>`).
 
 ## Required items
 
@@ -33,18 +33,14 @@ Frozen commit: **[hash, after the final commit]**. Pin every link below to it be
 
 ## Videos (YouTube, Unlisted or Public, captions on)
 
+The YouTube links are submitted in the Brightspace assignment, not in this repository.
+
 | Video | Title | Link | Duration (limit) | Transcript |
 |---|---|---|---|---|
-| 1. How I built it with AI | [Brandon] | [YouTube link] | [m:ss] (≤ 6:00) | [`docs/transcript-video-1.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/transcript-video-1.txt) |
-| 2. Technical overview | [Brandon] | [YouTube link] | [m:ss] (≤ 10:00) | [`docs/transcript-video-2.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/transcript-video-2.txt) |
-| 3. Committee presentation (opens with the live system) | [Brandon] | [YouTube link] | [m:ss] (≤ 8:00) | [`docs/transcript-video-3.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/transcript-video-3.txt) |
+| 1. How I built it with AI | Project 3 Video 1 | Brightspace submission | 4:10 (≤ 6:00) | [`docs/transcript-video-1.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/transcript-video-1.txt) |
+| 2. Technical overview | Project 3 Video 2 | Brightspace submission | 5:09 (≤ 10:00) | [`docs/transcript-video-2.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/transcript-video-2.txt) |
+| 3. Committee presentation (opens with the live system) | Project 3 Video 3 | Brightspace submission | 7:07 (≤ 8:00) | [`docs/transcript-video-3.txt`](https://github.com/BrandonOganovich19/AI-In-Finance-Proj3/blob/main/docs/transcript-video-3.txt) |
 
-### Timestamp indices
-[Brandon: after recording, list each video's sections with start times. The outline in `docs/video-outlines.md` has the planned sections.]
-
-- Video 1: 0:00 Two statements · [ ] · [ ]
-- Video 2: 0:00 Two statements · [ ] · [ ]
-- Video 3: 0:00 Two statements · 0:__ Live system · [ ] · [ ]
 
 ## Access confirmation
 - [ ] Repository opens while logged out (it is public), or the instructional team is added as collaborators (if private). [Brandon: date checked]

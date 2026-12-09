@@ -10,7 +10,7 @@ The student checklist's "Cold check before submission", plus the capstone base r
 | ☐ | Repeat the cold run on the **frozen** commit | `.\.venv\Scripts\python.exe scripts\cold_run.py` | Claude, after your final push |
 | ☐ | Optional: a classmate follows the README; record their first failure | §6 | Brandon |
 | ☐ | Instructional team can access the repository while logged out | The repo is currently **public** (checked 2026-12-08). If you make it private, add the team as collaborators | Brandon |
-| ☐ | Every video is Unlisted or Public and opens while logged out | Open each link in a private browser window | Brandon |
+| ☐ | Every video is Unlisted or Public and opens while logged out | Open each link in a private browser window. The links go in the Brightspace submission, not GitHub | Brandon |
 | ✅ 2026-12-08 | Visible output shows the material inputs, the as-of dates and the decision without running code | `results/integration_output.txt` | Claude |
 | ☐ | Captions and transcripts have correct finance terms, tickers, names and material numbers | Check: ACN, Accenture, FCFF, WACC, Ke, $197.17 / $214.73 / $227.49, $229.68, $188.67 / $204.36 / $215.76, 10.56% / 8.76%, gemma4 | Brandon |
 | ☐ | Memo, visible output, transcripts and validation record don't conflict | Claude can run a number-by-number check once the memo and transcripts are written | Claude + Brandon |
