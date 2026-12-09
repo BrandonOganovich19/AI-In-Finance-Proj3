@@ -179,6 +179,7 @@ This is the capstone's own record, separate from Project 1's. The order is fixed
 | Run | Commit | Result | First failure |
 |---|---|---|---|
 | 2026-12-08, 21:24 UTC | `07d02a0` | **7/7 steps passed:** clone, venv, install, 82 tests, visible output ($197.17 / $214.73 / $227.49), app health check, secrets scan | None in this run |
+| 2026-12-09, 20:44 UTC | `0e1eb43` | 4/5 steps: clone, venv and install passed; **tests 84 passed, 1 failed** (log: `results/cold_run_log_2026-12-09_first_failure.txt`) | **First failure:** `test_locked_run_refuses_while_the_record_is_blank_or_unlocked` assumed the Locked Changed-Input Record was blank or uncommitted. In a clean clone it is complete and committed, so the runner correctly ran. A test defect, not a system defect. **Resolution:** the test now uses a temporary blank record and a non-git folder; 85 pass in a clean clone of `0e1eb43` with the fix |
 | [Final run on the frozen commit] | [hash] | [ ] | [ ] |
 
 **First failures found during development, and how they were resolved** (build log):

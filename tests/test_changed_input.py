@@ -41,10 +41,22 @@ def test_unknown_input_is_refused():
     assert run("--practice", "not_an_input", "1").returncode != 0
 
 
-def test_locked_run_refuses_while_the_record_is_blank_or_unlocked():
-    out = run()
-    assert out.returncode != 0
-    assert "needs 'input'" in (out.stdout + out.stderr) or "NOT LOCKED" in (out.stdout + out.stderr)
+def test_locked_run_refuses_a_blank_record_and_an_unlocked_folder(tmp_path, monkeypatch):
+    """Uses a temporary blank record and a temporary non-git folder, so the result does not depend on whether
+    the repository's real record is filled and committed (in a clean clone it is, and the real locked run then
+    correctly proceeds; the Dec 9 cold run caught the earlier version of this test assuming otherwise)."""
+    import json
+    spec = tmp_path / "changed_input.json"
+    spec.write_text(json.dumps({"input": None, "new_value": None, "ai_mode": "off"}), encoding="utf-8")
+    monkeypatch.setattr(rci, "SPEC", spec)
+    monkeypatch.setattr(sys, "argv", ["run_changed_input.py"])
+    with pytest.raises(SystemExit) as exc:
+        rci.main()
+    assert "needs 'input'" in str(exc.value)
+    monkeypatch.setattr(rci, "ROOT", tmp_path)                      # not a git repository
+    with pytest.raises(SystemExit) as exc:
+        rci.lock_check()
+    assert "NOT LOCKED" in str(exc.value)
 
 
 def test_every_listed_input_path_resolves_and_can_be_set():

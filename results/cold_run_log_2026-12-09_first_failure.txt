@@ -1,0 +1,37 @@
+COLD RUN LOG
+========================================================================
+UTC start:  2026-12-09T20:46:22+00:00
+Platform:   Windows-11-10.0.26300-SP0
+Python:     Python 3.13.15 (fresh .venv in the clone)
+Repository: https://github.com/BrandonOganovich19/AI-In-Finance-Proj3.git  (ref: 0e1eb43b06c78ab387f4873cdb220120b5ebbca2)
+Commit:     0e1eb43b06c78ab387f4873cdb220120b5ebbca2 2026-12-09T15:45:59-05:00 Project 3 video info
+Clone into: a new temporary folder; no API key in the environment
+
+[PASS] 1. Clone from GitHub  (1.3 s, exit 0)
+    $ git.exe clone --quiet https://github.com/BrandonOganovich19/AI-In-Finance-Proj3.git C:\Users\brand\AppData\Local\Temp\capstone_cold_run_6cgzwsmy\repo
+[PASS] 1b. Check out the requested commit  (1.5 s, exit 0)
+    $ git.exe checkout --quiet 0e1eb43b06c78ab387f4873cdb220120b5ebbca2
+[PASS] 2. Fresh virtual environment (Python 3.13)  (11.7 s, exit 0)
+    $ py.EXE -3.13 -m venv .venv
+[PASS] 3. pip install -r requirements.txt  (102.6 s, exit 0)
+    $ python.exe -m pip install --disable-pip-version-check -q -r requirements.txt
+[FAIL] 4. Tests: pytest -q  (57.7 s, exit 1)
+    $ python.exe -m pytest -q
+    | E       AssertionError: assert 0 != 0
+    | E        +  where 0 = CompletedProcess(args=['C:\\Users\\brand\\AppData\\Local\\Temp\\capstone_cold_run_6cgzwsmy\\repo\\.venv\\Scripts\\pyth...effect: hold/no-hold answer unchanged\n\nSaved: results/changed_input/run_20261209T204845Z.txt and .json\n', stderr='').returncode
+    | tests\test_changed_input.py:46: AssertionError
+    | =========================== short test summary info ===========================
+    | FAILED tests/test_changed_input.py::test_locked_run_refuses_while_the_record_is_blank_or_unlocked
+    | 1 failed, 84 passed in 56.69s
+
+========================================================================
+SUMMARY
+  PASS  1. Clone from GitHub
+  PASS  1b. Check out the requested commit
+  PASS  2. Fresh virtual environment (Python 3.13)
+  PASS  3. pip install -r requirements.txt
+  FAIL  4. Tests: pytest -q
+
+4/5 steps passed
+First failure: 4. Tests: pytest -q
+UTC end: 2026-12-09T20:49:17+00:00
