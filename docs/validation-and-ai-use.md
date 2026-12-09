@@ -30,13 +30,13 @@ Full data card, with source, retrieval date, transformation, SHA-256 hashes and 
 
 ## 2. Tests and results
 
-`.\.venv\Scripts\python.exe -m pytest -q`: **82 passed** (2026-12-08, Python 3.13.15, Windows 11). The same 82 passed in the cold run from a fresh clone (§6).
+`.\.venv\Scripts\python.exe -m pytest -q`: **85 passed** (2026-12-09, Python 3.13.15, Windows 11). The same 85 passed in the final cold run from a fresh clone of commit `a2033a2` (§6).
 
 | File | Tests | What they establish |
 |---|---|---|
 | `tests/test_acn_fcff.py` | 20 | **Known answers:** the rebuilt DCF reproduces every Edition B memo number to the cent ($197.17 / $214.73 / $227.49, PV of FCFF $35,440.0M, PV of terminal value $90,525.8M, EV, equity, all 9 grid cells, reverse DCF 4.96%, WACC 10.10%). Every year balances; terminal growth ≥ WACC is refused; the 10-K must tie; the Lab 10 engine is byte-identical and still gives its own $182.00 |
 | `tests/test_integration.py` | 13 | The Project 2 engine and data are byte-identical. **Known answer:** with ACN made unattractive, the sleeve reproduces Project 2's portfolio exactly. Every mandate limit holds, including the 8% issuer cap; the ACN weight never falls as the price falls; the entry price is the exact switch point; the handoff is material (a corporate driver moves the investment answer); mismatched dates are refused |
-| `tests/test_ai_guidance.py` | 28 | **AI-output checks:** the guard rejects the Q1 range, invented quotes, numbers missing from their quote, an adjusted margin basis, bad types and missing fields. Field-level fallback works. A plain label match takes the wrong (Q1) number. A correct extraction reproduces Edition B's drivers. Fallback when the key is missing; manual protocol; the cache is re-checked and tamper-detected. Client: JSON-null retry with backoff, the key never leaks, rate limit ≤ 18 a minute |
+| `tests/test_ai_guidance.py` | 31 | **AI-output checks:** the guard rejects the Q1 range, invented quotes, numbers missing from their quote, an adjusted margin basis, bad types and missing fields. Field-level fallback works. A plain label match takes the wrong (Q1) number. A correct extraction reproduces Edition B's drivers. Fallback when the key is missing; manual protocol; the cache is re-checked and tamper-detected. Client: JSON-null retry with backoff, the key never leaks, rate limit ≤ 18 a minute. Prompt versions: v2 is the default, v1 is unchanged (hash-checked), and the saved v2 reply passes every field |
 | `tests/test_cross_component.py` | 13 | The cross-component test, below |
 | `tests/test_changed_input.py` | 8 | The Locked Changed-Input Record runner refuses unlocked or blank runs and resolves every input. It asserts on labels only, so no result is revealed before the prediction |
 
@@ -179,8 +179,8 @@ This is the capstone's own record, separate from Project 1's. The order is fixed
 | Run | Commit | Result | First failure |
 |---|---|---|---|
 | 2026-12-08, 21:24 UTC | `07d02a0` | **7/7 steps passed:** clone, venv, install, 82 tests, visible output ($197.17 / $214.73 / $227.49), app health check, secrets scan | None in this run |
-| 2026-12-09, 20:44 UTC | `0e1eb43` | 4/5 steps: clone, venv and install passed; **tests 84 passed, 1 failed** (log: `results/cold_run_log_2026-12-09_first_failure.txt`) | **First failure:** `test_locked_run_refuses_while_the_record_is_blank_or_unlocked` assumed the Locked Changed-Input Record was blank or uncommitted. In a clean clone it is complete and committed, so the runner correctly ran. A test defect, not a system defect. **Resolution:** the test now uses a temporary blank record and a non-git folder; 85 pass in a clean clone of `0e1eb43` with the fix |
-| [Final run on the frozen commit] | [hash] | [ ] | [ ] |
+| 2026-12-09, 20:46 UTC | `0e1eb43` | 4/5 steps: clone, venv and install passed; **tests 84 passed, 1 failed** (log: `results/cold_run_log_2026-12-09_first_failure.txt`) | **First failure:** `test_locked_run_refuses_while_the_record_is_blank_or_unlocked` assumed the Locked Changed-Input Record was blank or uncommitted. In a clean clone it is complete and committed, so the runner correctly ran. A test defect, not a system defect. **Resolution:** the test now uses a temporary blank record and a non-git folder; 85 pass in a clean clone of `0e1eb43` with the fix |
+| 2026-12-09, 20:54 UTC | `a2033a2` | **8/8 steps passed:** clone, checkout, venv, install, **85 tests**, visible output, app health check, secrets scan (9 commits). Log: `results/cold_run_log.txt` | None |
 
 **First failures found during development, and how they were resolved** (build log):
 1. **Dec 3:** the fresh venv had no `tzdata`, so the ACN download crashed with `ZoneInfoNotFoundError`. Fixed by pinning `tzdata==2026.6`.

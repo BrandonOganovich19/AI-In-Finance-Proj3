@@ -60,7 +60,7 @@ Use the sidebar to change the ACN price (a what-if) and the AI mode.
 | `live` | Calls GenAI Studio now. Needs your own key in the environment variable `GENAI_API_KEY`: run `.\.venv\Scripts\python.exe scripts\set_genai_key.py` (hidden prompt), then open a new terminal. Never put the key in a file here |
 | `manual` | The documented fallback when the API fails: download the exact prompt, run it in GenAI Studio's web chat, and paste the reply. The same guard checks it |
 
-**Tests:** `.\.venv\Scripts\python.exe -m pytest -q` (82 tests).
+**Tests:** `.\.venv\Scripts\python.exe -m pytest -q` (85 tests).
 **Cold run** (fresh clone, fresh venv, every step logged): `.\.venv\Scripts\python.exe scripts\cold_run.py` → `results/cold_run_log.txt`.
 
 ## Read the results without running anything
@@ -114,7 +114,7 @@ Calculations are kept separate from the screens: `streamlit_app.py` only display
 | `data/` | Every input, with `SOURCES.md` (data card: source, as-of date, transformation, hash, gaps) |
 | `docs/` | Decision memo, validation and AI use, build log, launch post, cold check, transcripts |
 | `scripts/` | Price download, secrets scan, cold run, Locked Changed-Input Record runner, key setup |
-| `tests/` | 82 tests: known answers, boundaries, failure cases, AI guard, cross-component |
+| `tests/` | 85 tests: known answers, boundaries, failure cases, AI guard, cross-component |
 
 ## Limits
 

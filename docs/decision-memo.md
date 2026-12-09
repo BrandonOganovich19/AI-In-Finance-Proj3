@@ -82,7 +82,7 @@ Edition B's dated triggers for reference: organic growth ≥ 4% for two quarters
 
 ## 6. Validation and limits (summary)
 
-- **82 tests pass.** The rebuilt DCF reproduces every Edition B number; the sleeve reproduces Project 2's portfolio when ACN is excluded.
+- **85 tests pass.** The rebuilt DCF reproduces every Edition B number; the sleeve reproduces Project 2's portfolio when ACN is excluded.
 - **Cross-component test:** the premium contradiction above; shared-price look-ahead refused.
 - **Cold run** from a fresh clone: 7/7 steps passed.
 - **Locked Changed-Input Record:** Reducing terminal growth from 3% to 2% lowered ACN values by 9.27%–9.40%, expected returns by 1.87–1.95 percentage points, and entry prices by 8.86%–8.95%, while the allocation remained 0% in every case.
